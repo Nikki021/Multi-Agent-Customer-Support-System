@@ -309,6 +309,10 @@ jobs:
             exit 1
           fi
 
+          # Add this step to check container logs before running curl
+          echo "Checking container logs..."
+          docker logs --tail 50 atlas-enterprise-ai
+
           curl --fail --silent --show-error \
             --retry 5 \
             --retry-delay 3 \
